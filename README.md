@@ -27,6 +27,43 @@
 
 Нужны Docker, Docker Compose и (для локальной разработки UI) Node.js 22. Секреты не хранятся в git.
 
+### Команды Make
+
+С установленным GNU Make запускайте команды из корня проекта. Для первого
+локального запуска скопируйте `.env.example` в `.env`.
+
+```powershell
+make up
+make ps
+make logs SERVICE=backend
+make migrate
+make stop
+```
+
+`make up` автоматически применяет миграции через Compose. `make migrate` можно
+запустить отдельно. `make db` поднимает только PostgreSQL, например для pgAdmin.
+`make bootstrap` выпускает одноразовое приглашение первого администратора.
+Список команд показывает `make help`.
+
+Локальный режим использует `.env` и `docker-compose.override.yml`, если он есть.
+Для HTTPS подготовьте `.env.production` и сертификаты, затем добавляйте
+`MODE=tls` к командам.
+
+```powershell
+make MODE=tls config
+make MODE=tls up
+make MODE=tls bootstrap
+make MODE=tls ps
+make MODE=tls nginx-reload
+make MODE=tls stop
+```
+
+Make использует текущее имя проекта Compose. Если запускаете оба режима на
+одном хосте с отдельными базами, укажите `PROJECT=estafeta-tls` во всех командах
+для HTTPS. Для уже развёрнутого стека используйте его текущее имя проекта.
+
+### Запуск через Docker Compose
+
 ```powershell
 copy .env.example .env
 docker compose up --build
